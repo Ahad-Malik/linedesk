@@ -100,7 +100,7 @@ Linedesk does two things, and tries to do them very well:
 - **Push notifications and emails** for new calls, urgent ones first, on desktop and phone.
 - **Contacts** with call history, CSV import, merging of duplicates and blocking of spam callers.
 - **Team:** invite people, assign calls, see who is handling what. Agencies can run workspaces for their clients from one partner team.
-- **Your business tools:** every finished call goes to HubSpot or a Slack channel, or anywhere through Zapier. Jobber is coming soon.
+- **Your business tools:** every finished call goes to HubSpot, Shopify, Zoho CRM or a Slack channel, or anywhere through Zapier. Shopify also helps during the call with orders, products and returns. Jobber is coming soon.
 
 **For developers**
 
@@ -108,6 +108,15 @@ Linedesk does two things, and tries to do them very well:
 - **MCP server**, so AI tools such as Claude or ChatGPT can work with your calls and bookings, and an AI agent can set up a whole install.
 - **Outbound calls:** an AI agent or the API has the assistant phone someone with a goal (`call_dial`); it calls from your Linedesk number, ends the call when the goal is reached, and files it with transcript and summary like any other call. A running call can be followed and steered (`calls_get` with `since_ms`, `call_guide`).
 - **Signed webhooks** for finished calls, new bookings and taken messages, plus a during-call lookup so the assistant can ask your own system.
+
+## Apps for iPhone and Android
+
+Your inbox on the phone, with a push notification for every call, urgent ones first.
+
+- **iPhone:** [Linedesk: AI Receptionist on the App Store](https://apps.apple.com/app/linedesk-ai-receptionist/id6840383626).
+- **Public beta of the new native apps** (SwiftUI on iPhone, Jetpack Compose on Android): [join on iPhone with TestFlight](https://testflight.apple.com/join/8pxzfUsa) · [join on Android with Google Play](https://play.google.com/apps/testing/ai.linedesk.app). Feedback: [support@linedesk.ai](mailto:support@linedesk.ai) or an [issue](https://github.com/linedesk/linedesk/issues).
+
+The apps open Linedesk Cloud. For your own server, build them yourself: [docs/apps.md](docs/apps.md).
 
 ## Bring your own providers
 
@@ -193,9 +202,14 @@ Your own test data in every local stack and worktree: `pnpm db:seed -- --user <y
 | [`apps/api`](apps/api)                            | API server (Hono): sign-in, the action registry (the one write path), read sync, MCP                                      |
 | [`apps/web`](apps/web)                            | The inbox: a local-first, keyboard-first web app (installable)                                                            |
 | [`apps/agent`](apps/agent)                        | The voice assistant (LiveKit Agents) and a call simulator                                                                 |
+| [`apps/mobile`](apps/mobile)                      | Native shell for iOS and Android around the web app (Capacitor)                                                           |
+| [`apps/desktop`](apps/desktop)                    | Native shell for macOS and Windows around the web app (Electron)                                                          |
+| [`apps/ios-native`](apps/ios-native), [`apps/android-native`](apps/android-native) | The native phone apps (SwiftUI, Jetpack Compose), in public beta |
 | [`packages/`](packages)                           | Database schema, actions, sync, telephony, calendar, billing and CRM adapters, translations                               |
-| [`integrations/`](integrations)                   | The HubSpot, Slack and Zapier apps, and the Jobber app (coming soon)                                                      |
+| [`integrations/`](integrations)                   | The HubSpot, Slack, Shopify, Zoho CRM and Zapier apps, and the Jobber app (coming soon)                                    |
 | [`prototypes/inbox-html/`](prototypes/inbox-html) | The reference design as a single-file clickable prototype. Run: `cd prototypes/inbox-html && python3 -m http.server 4173` |
+| [`scripts/`](scripts)                             | Install, update, deploy, backup, restore and local development scripts                                                    |
+| [`ops/server/`](ops/server/README.md)             | Production server setup: alerts, resource and capacity checks, backup checks, unattended security updates and firewalls   |
 | [`docs/`](docs/README.md)                         | Architecture, API, self-hosting, design principles and more                                                               |
 
 Demo data is fictional (Brightwater Plumbing & Heating, Portland; assistant "Maya").
